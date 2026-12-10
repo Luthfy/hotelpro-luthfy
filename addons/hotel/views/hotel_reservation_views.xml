@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hotel_reservation_view_list" model="ir.ui.view">
+        <field name="name">hotel.reservation.list</field>
+        <field name="model">hotel.reservation</field>
+        <field name="arch" type="xml">
+            <list string="Reservasi">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="room_type_id"/>
+                <field name="checkin_date"/>
+                <field name="checkout_date"/>
+                <field name="nights"/>
+                <field name="adults"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'pending'"
+                       decoration-primary="state == 'confirmed'"
+                       decoration-warning="state == 'checked_in'"
+                       decoration-success="state == 'checked_out'"
+                       decoration-muted="state == 'cancelled'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="hotel_reservation_view_form" model="ir.ui.view">
+        <field name="name">hotel.reservation.form</field>
+        <field name="model">hotel.reservation</field>
+        <field name="arch" type="xml">
+            <form string="Reservasi">
+                <header>
+                    <button name="action_confirm" type="object" string="Konfirmasi"
+                            class="btn-primary" invisible="state != 'pending'"/>
+                    <button name="action_check_in" type="object" string="Check-in"
+                            class="btn-primary" invisible="state != 'confirmed'"/>
+                    <button name="action_check_out" type="object" string="Check-out"
+                            class="btn-primary" invisible="state != 'checked_in'"/>
+                    <button name="action_cancel" type="object" string="Batalkan"
+                            invisible="state not in ('pending', 'confirmed')"/>
+                    <button name="action_reset_to_pending" type="object" string="Kembalikan ke Pending"
+                            invisible="state != 'cancelled'"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="pending,confirmed,checked_in,checked_out"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="partner_id"/>
+                            <field name="room_type_id"/>
+                            <field name="adults"/>
+                        </group>
+                        <group>
+                            <field name="checkin_date"/>
+                            <field name="checkout_date"/>
+                            <field name="nights"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="hotel_reservation_view_search" model="ir.ui.view">
+        <field name="name">hotel.reservation.search</field>
+        <field name="model">hotel.reservation</field>
+        <field name="arch" type="xml">
+            <search string="Cari Reservasi">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="room_type_id"/>
+                <filter name="filter_pending" string="Pending" domain="[('state', '=', 'pending')]"/>
+                <filter name="filter_confirmed" string="Confirmed" domain="[('state', '=', 'confirmed')]"/>
+                <filter name="filter_checked_in" string="Check-in" domain="[('state', '=', 'checked_in')]"/>
+                <filter name="filter_checked_out" string="Check-out" domain="[('state', '=', 'checked_out')]"/>
+                <filter name="filter_cancelled" string="Dibatalkan" domain="[('state', '=', 'cancelled')]"/>
+                <group expand="0" string="Kelompokkan">
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_room_type" string="Tipe Kamar" context="{'group_by': 'room_type_id'}"/>
+                    <filter name="group_checkin" string="Tanggal Check-in" context="{'group_by': 'checkin_date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="hotel_reservation_action" model="ir.actions.act_window">
+        <field name="name">Reservasi</field>
+        <field name="res_model">hotel.reservation</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Buat reservasi pertama</p>
+        </field>
+    </record>
+</odoo>

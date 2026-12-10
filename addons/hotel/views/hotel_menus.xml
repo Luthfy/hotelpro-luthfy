@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="hotel_menu_root" name="Hotel" sequence="10"/>
+    <menuitem id="hotel_menu_reservation" name="Reservasi" parent="hotel_menu_root"
+              action="hotel_reservation_action" sequence="10"/>
+    <menuitem id="hotel_menu_config" name="Konfigurasi" parent="hotel_menu_root" sequence="90"/>
+    <menuitem id="hotel_menu_room_type" name="Tipe Kamar" parent="hotel_menu_config"
+              action="hotel_room_type_action" sequence="10"/>
+</odoo>
